@@ -2,8 +2,12 @@ export const WHATSAPP_NUMBER = '918438307347'
 export const WHATSAPP_DISPLAY = '+91 8438307347'
 
 export function getWhatsAppUrl(message) {
-  const safeMessage = String(message ?? '').trim().slice(0, 1000)
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(safeMessage)}`
+  const sanitizedNumber = /^\d{10,15}$/.test(WHATSAPP_NUMBER) ? WHATSAPP_NUMBER : ''
+  const safeMessage = String(message ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .trim()
+    .slice(0, 1000)
+  return `https://wa.me/${sanitizedNumber}?text=${encodeURIComponent(safeMessage)}`
 }
 
 export const NAV_MENUS = {
