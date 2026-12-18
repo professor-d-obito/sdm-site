@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Top face (Electric Indigo) -->
+  <path d="M60 12L104 37.4L60 62.8L16 37.4L60 12Z" fill="#673DE6" />
+  <!-- Left face (Electric Indigo Deep) -->
+  <path d="M13 42.6L57 68V108L13 82.6V42.6Z" fill="#5A30DA" />
+  <!-- Right face (Deep Midnight Navy) -->
+  <path d="M63 68L107 42.6V82.6L63 108V68Z" fill="#1D1E2C" />
+  <!-- Mint/Cyan Terminal Chevron & Circuit Node -->
+  <path
+    d="M72 67.5L83 71.2L72 86.2"
+    stroke="#00B090"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M84.5 85.5L95 79.5"
+    stroke="#00B090"
+    stroke-width="4.5"
+    stroke-linecap="round"
+  />
+  <circle cx="96.5" cy="78.6" r="4.4" fill="#00B090" />
+</svg>

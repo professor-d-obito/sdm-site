@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-sdm-indigo: #673DE6;
+  --color-sdm-indigo-hover: #5025D1;
+  --color-sdm-mint: #00B090;
+  --color-sdm-navy: #1D1E2C;
+  --color-sdm-royal: #2F1C6A;
+  --color-sdm-slate: #54577A;
+  --color-sdm-lavender: #F4F5FF;
+  --color-sdm-border: #E2E5F1;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #1D1E2C;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseLine {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-line {
+  animation: pulseLine 2s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, 16px, 0) scale(0.97);
+  }
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 11s ease-in-out infinite;
+}
+
+.animate-hero-in {
+  opacity: 0;
+  animation: heroEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bar-grow {
+  transform-origin: bottom;
+  animation: barGrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-blink {
+  animation: blinkCursor 1s step-end infinite;
+}
+
+.shimmer-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: shimmerSweep 3.4s ease-in-out infinite;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-hero-in,
+  .animate-bar-grow,
+  .animate-blink,
+  .animate-fade-slide,
+  .shimmer-badge::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dark Theme Surface & Contrast Overrides */
+html.theme-dark {
+  color-scheme: dark;
+}
+
+html.theme-dark body {
+  background-color: #0e101a;
+  color: #f1f2fb;
+}
+
+html.theme-dark .bg-white {
+  background-color: #161826;
+}
+
+html.theme-dark .bg-white\/95 {
+  background-color: rgba(22, 24, 38, 0.94);
+}
+
+html.theme-dark .bg-\[\#F4F5FF\],
+html.theme-dark .bg-\[\#F4F5FF\]\/70,
+html.theme-dark .bg-\[\#F4F5FF\]\/55,
+html.theme-dark .bg-\[\#F4F5FF\]\/50,
+html.theme-dark .bg-\[\#F4F5FF\]\/45,
+html.theme-dark .bg-\[\#F4F5FF\]\/40 {
+  background-color: #111320;
+}
+
+html.theme-dark .from-\[\#F4F5FF\] {
+  --tw-gradient-from: #151728;
+}
+
+html.theme-dark .via-white {
+  --tw-gradient-via: #0e101a;
+}
+
+html.theme-dark .to-white {
+  --tw-gradient-to: #0e101a;
+}
+
+html.theme-dark .text-\[\#1D1E2C\] {
+  color: #f1f2fb;
+}
+
+html.theme-dark .text-\[\#1D1E2C\]\/75 {
+  color: rgba(241, 242, 251, 0.8);
+}
+
+html.theme-dark .text-\[\#54577A\] {
+  color: #a6aac9;
+}
+
+html.theme-dark .text-\[\#673DE6\] {
+  color: #a59bff;
+}
+
+html.theme-dark .border-\[\#E2E5F1\],
+html.theme-dark .border-\[\#E2E5F1\]\/80,
+html.theme-dark .divide-\[\#E2E5F1\] > :not(:last-child) {
+  border-color: #26293f;
+}
+
+html.theme-dark .border-\[\#1D1E2C\]\/20 {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+html.theme-dark .hover\:bg-\[\#F4F5FF\]:hover,
+html.theme-dark .hover\:bg-\[\#F4F5FF\]\/70:hover,
+html.theme-dark .hover\:bg-\[\#F4F5FF\]\/40:hover {
+  background-color: #1e2136;
+}
+
+html.theme-dark .hover\:bg-\[\#673DE6\]:hover {
+  background-color: #673DE6;
+  color: #ffffff;
+}
+
+html.theme-dark .hover\:text-white:hover {
+  color: #ffffff;
+}
+
+html.theme-dark .logo-badge {
+  background-color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+html.theme-dark .cta-banner-btn {
+  background-color: #ffffff;
+  color: #2f1c6a;
+}
+
+html.theme-dark .cta-banner-btn:hover {
+  background-color: #f4f5ff;
+}
