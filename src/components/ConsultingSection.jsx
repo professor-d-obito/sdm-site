@@ -1,6 +1,6 @@
 import React from 'react'
 import { Compass, Globe, Workflow, Building2, ArrowRight, MessageCircle } from 'lucide-react'
-import { WHATSAPP_DISPLAY, getWhatsAppUrl } from '../data/sdmData'
+import { getWhatsAppUrl } from '../data/sdmData'
 import Reveal from './Reveal'
 
 const CONSULTING_ITEMS = [
@@ -52,7 +52,7 @@ export default function ConsultingSection() {
             className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#673DE6] hover:bg-[#5025D1] text-white text-sm font-semibold shadow-[0_10px_25px_rgba(103,61,230,0.24)] hover:-translate-y-0.5 transition-all"
           >
             <MessageCircle className="h-4 w-4 text-[#00E0B8]" />
-            <span>Book Consultation ({WHATSAPP_DISPLAY})</span>
+            <span>Book Consultation</span>
           </a>
         </Reveal>
 
