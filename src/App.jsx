@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
 import DualPathSection from './components/DualPathSection'
@@ -9,22 +9,65 @@ import InfrastructureBentoSection from './components/InfrastructureBentoSection'
 import CopilotSpotlightSection from './components/CopilotSpotlightSection'
 import TestimonialsSection from './components/TestimonialsSection'
 import FaqAndCtaSection from './components/FaqAndCtaSection'
+import ServicePage from './components/ServicePage'
+import LegalPage from './components/LegalPage'
 import Footer from './components/Footer'
 import ConsoleModal from './components/ConsoleModal'
 import { WHATSAPP_DISPLAY, getWhatsAppUrl } from './data/sdmData'
+import {
+  SERVICE_PAGES,
+  LEGAL_PAGES,
+  getRouteSeo,
+  getCanonicalUrl,
+  buildStructuredData,
+} from './data/seoRoutes'
 
 const VALID_THEMES = ['light', 'dark', 'system']
 
-export default function App() {
-  const [pricingMode, setPricingMode] = useState('cloud')
+function normalizePath(rawPath) {
+  if (!rawPath) return '/'
+  const [pathOnly] = rawPath.split('#')
+  const trimmed = pathOnly.replace(/\/+$/, '')
+  return trimmed || '/'
+}
+
+function updateDocumentMeta(pathname) {
+  const seo = getRouteSeo(pathname)
+  document.title = seo.title
+
+  const setMeta = (selector, attr, value) => {
+    const el = document.querySelector(selector)
+    if (el) el.setAttribute(attr, value)
+  }
+
+  const canonical = getCanonicalUrl(seo.path)
+  setMeta('meta[name="description"]', 'content', seo.description)
+  setMeta('link[rel="canonical"]', 'href', canonical)
+  setMeta('meta[property="og:url"]', 'content', canonical)
+  setMeta('meta[property="og:title"]', 'content', seo.title)
+  setMeta('meta[property="og:description"]', 'content', seo.description)
+  setMeta('meta[name="twitter:title"]', 'content', seo.title)
+  setMeta('meta[name="twitter:description"]', 'content', seo.description)
+
+  const jsonLd = document.getElementById('sdm-jsonld')
+  if (jsonLd) {
+    jsonLd.textContent = JSON.stringify(buildStructuredData(seo.path))
+  }
+}
+
+export default function App({ initialPath = '/' }) {
+  const [currentPath, setCurrentPath] = useState(() => normalizePath(initialPath))
+  const [pricingMode, setPricingMode] = useState('all')
   const [modalOpen, setModalOpen] = useState(false)
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sdm-theme')
-      return VALID_THEMES.includes(saved) ? saved : 'light'
+  const [theme, setTheme] = useState('light')
+
+  // Sync saved theme after mount to avoid SSR/client hydration mismatch
+  useEffect(() => {
+    const saved = localStorage.getItem('sdm-theme')
+    if (VALID_THEMES.includes(saved) && saved !== 'light') {
+      setTheme(saved)
     }
-    return 'light'
-  })
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
@@ -42,30 +85,81 @@ export default function App() {
     return () => media.removeEventListener('change', applyTheme)
   }, [theme])
 
+  useEffect(() => {
+    const onPopState = () => {
+      const next = normalizePath(window.location.pathname)
+      setCurrentPath(next)
+      updateDocumentMeta(next)
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  const navigate = useCallback((href) => {
+    if (!href || typeof href !== 'string') return
+    if (href.startsWith('http://') || href.startsWith('https://')) {
+      window.open(href, '_blank', 'noopener,noreferrer')
+      return
+    }
+
+    const [pathPart, hashPart] = href.split('#')
+    const targetPath = pathPart ? normalizePath(pathPart) : currentPath
+
+    if (targetPath !== currentPath) {
+      window.history.pushState({}, '', hashPart ? `${targetPath}#${hashPart}` : targetPath)
+      setCurrentPath(targetPath)
+      updateDocumentMeta(targetPath)
+    } else if (hashPart) {
+      window.history.replaceState({}, '', `${targetPath}#${hashPart}`)
+    }
+
+    if (hashPart) {
+      setTimeout(() => {
+        const el = document.getElementById(hashPart)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 40)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }, [currentPath])
+
+  const servicePage = SERVICE_PAGES.find((p) => p.path === currentPath)
+  const legalPage = LEGAL_PAGES.find((p) => p.path === currentPath)
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1D1E2C]">
       <Navbar
         onOpenConsole={() => setModalOpen(true)}
         theme={theme}
         onChangeTheme={setTheme}
+        onNavigate={navigate}
       />
 
       <main className="flex-1">
-        <HeroSection />
-        <DualPathSection onSelectMode={setPricingMode} />
-        <ConsultingSection />
-        <PricingSection
-          pricingMode={pricingMode}
-          setPricingMode={setPricingMode}
-        />
-        <FeatureShowcaseSection />
-        <InfrastructureBentoSection />
-        <CopilotSpotlightSection />
-        <TestimonialsSection />
-        <FaqAndCtaSection />
+        {servicePage ? (
+          <ServicePage page={servicePage} onNavigate={navigate} />
+        ) : legalPage ? (
+          <LegalPage page={legalPage} onNavigate={navigate} />
+        ) : (
+          <>
+            <HeroSection />
+            <DualPathSection onSelectMode={setPricingMode} />
+            <ConsultingSection onNavigate={navigate} />
+            <PricingSection
+              pricingMode={pricingMode}
+              setPricingMode={setPricingMode}
+              onNavigate={navigate}
+            />
+            <FeatureShowcaseSection />
+            <InfrastructureBentoSection onNavigate={navigate} />
+            <CopilotSpotlightSection />
+            <TestimonialsSection />
+            <FaqAndCtaSection />
+          </>
+        )}
       </main>
 
-      <Footer />
+      <Footer onNavigate={navigate} />
 
       <ConsoleModal
         isOpen={modalOpen}

@@ -14,10 +14,10 @@ export const NAV_MENUS = {
   Pricing: {
     description: 'Transparent compute & hosting plans built for solo builders to enterprise clusters.',
     items: [
-      { title: 'Cloud App Hosting', desc: 'Frontend websites, full-stack apps & databases from ₹460/mo', href: '#pricing', badge: 'Popular' },
-      { title: 'CRM, ERP, Automation & AIOS', desc: 'Custom business systems, workflows & AI Operating Systems', href: '#pricing', badge: 'New' },
-      { title: 'Enterprise Clusters', desc: 'Custom Kubernetes, private VPC & 99.99% SLA', href: '#pricing' },
-      { title: 'Technical Specs Matrix', desc: 'Compare CPU, memory, databases & SLAs', href: '#pricing-specs' },
+      { title: 'Cloud App Hosting', desc: 'Frontend websites, full-stack apps & databases from ₹460/mo', href: '/websites', badge: 'Popular' },
+      { title: 'CRM, ERP, Automation & AIOS', desc: 'Custom business systems, workflows & AI Operating Systems', href: '/#pricing', badge: 'New' },
+      { title: 'Enterprise Clusters', desc: 'Custom Kubernetes, private VPC & 99.99% SLA', href: '/#pricing' },
+      { title: 'Technical Specs Matrix', desc: 'Compare CPU, memory, databases & SLAs', href: '/#pricing-specs' },
     ],
   },
   Products: {
@@ -33,12 +33,12 @@ export const NAV_MENUS = {
   Solutions: {
     description: 'Purpose-built software, business systems & consulting for modern teams.',
     items: [
-      { title: 'Websites & Web Apps', desc: 'Custom marketing sites, SaaS portals & landing pages', href: '#infrastructure', badge: 'New' },
-      { title: 'AIOS & Automation', desc: 'AI Operating Systems, multi-agent workflows & API pipelines', href: '#infrastructure', badge: 'Popular' },
-      { title: 'Custom CRM & ERP', desc: 'Tailored sales pipelines, inventory, billing & ops suites', href: '#pricing' },
-      { title: 'Consulting', desc: '1-on-1 guidance for websites, CRM, ERP, automation & AIOS', href: '#consulting' },
-      { title: 'Ship Full-Stack Apps', desc: 'Next.js, Python, Go, Postgres & Redis in one click', href: '#features' },
-      { title: 'Team Workspaces', desc: 'Shared staging branches, RBAC & audit logs', href: '#dual-paths' },
+      { title: 'Websites & Web Apps', desc: 'Custom marketing sites, SaaS portals & landing pages', href: '/websites', badge: 'New' },
+      { title: 'AIOS (AI Operating System)', desc: 'AI Operating Systems, multi-agent workflows & API pipelines', href: '/aios', badge: 'Popular' },
+      { title: 'Workflow Automation', desc: 'API webhooks, WhatsApp/email bots & 24/7 automation', href: '/automation' },
+      { title: 'Custom CRM Software', desc: 'Tailored sales pipelines, WhatsApp & lead tracking', href: '/crm' },
+      { title: 'Custom ERP Software', desc: 'Inventory, GST invoicing, HR & multi-branch ops', href: '/erp' },
+      { title: '1-on-1 Consulting', desc: 'Direct guidance for websites, CRM, ERP, automation & AIOS', href: '/consulting' },
     ],
   },
   Developers: {
@@ -433,21 +433,22 @@ export const FOOTER_COLUMNS = [
   {
     title: 'Solutions',
     links: [
-      { label: 'Websites & Web Apps', href: '#infrastructure' },
-      { label: 'Workflow Automation', href: '#infrastructure' },
-      { label: 'AIOS (AI Operating Systems)', href: '#infrastructure' },
-      { label: 'Custom CRM & ERP', href: '#pricing' },
-      { label: 'Consulting', href: '#consulting' },
+      { label: 'Websites & Web Apps', href: '/websites' },
+      { label: 'Custom CRM Software', href: '/crm' },
+      { label: 'Custom ERP Software', href: '/erp' },
+      { label: 'Workflow Automation', href: '/automation' },
+      { label: 'AIOS (AI Operating Systems)', href: '/aios' },
+      { label: '1-on-1 Consulting', href: '/consulting' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'About SDM', href: '#testimonials' },
-      { label: 'Changelog', href: '#features' },
-      { label: 'Public Roadmap', href: '#faq' },
-      { label: 'Careers', href: '#footer' },
-      { label: 'Security & SOC2', href: '#faq' },
+      { label: 'About SDM', href: '/#testimonials' },
+      { label: 'Changelog', href: '/#features' },
+      { label: 'FAQ', href: '/#faq' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Terms of Service', href: '/terms-of-service' },
     ],
   },
   {

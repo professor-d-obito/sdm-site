@@ -54,17 +54,17 @@ export default function HeroSection() {
 
             <h1
               style={{ animationDelay: '120ms' }}
-              className="animate-hero-in font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#1D1E2C] leading-[1.08]"
+              className="animate-hero-in font-heading text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-[#1D1E2C] leading-[1.08]"
             >
-              Your code, live in production.{' '}
-              <span className="text-[#673DE6]">Made easy.</span>
+              Custom Websites, CRM, ERP, Automation &amp; AIOS.{' '}
+              <span className="text-[#673DE6]">Built fast.</span>
             </h1>
 
             <p
               style={{ animationDelay: '200ms' }}
               className="animate-hero-in text-base sm:text-lg text-[#54577A] leading-relaxed max-w-xl"
             >
-              Software Developer Machine is an all-in-one cloud platform to build, deploy, and scale your apps: AI Coding Agents, Cloud Sandboxes, Managed VPS, and Git CI/CD in one place.
+              Software Developer Machine builds frontend &amp; backend websites, cloud hosting, CRM, ERP, workflow automation, and AIOS (AI Operating Systems) with 1-on-1 consulting and 24/7 support.
             </p>
 
             <div

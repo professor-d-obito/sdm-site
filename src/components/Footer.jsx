@@ -4,14 +4,20 @@ import { SdmLogo } from './Navbar'
 
 const PAYMENT_BADGES = ['UPI', 'Visa', 'Mastercard', 'RuPay', 'PayPal']
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
+  const handleLink = (e, href, external) => {
+    if (!external && onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault()
+      onNavigate(href)
+    }
+  }
   return (
     <footer id="footer" className="bg-[#F4F5FF] border-t border-[#E2E5F1] text-[#1D1E2C]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         {/* Top Row: Brand + 5-Column Sitemap */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#E2E5F1]">
           <div className="lg:col-span-4 space-y-4">
-            <SdmLogo />
+            <SdmLogo onNavigate={onNavigate} />
             <p className="text-xs sm:text-sm text-[#54577A] leading-relaxed max-w-xs">
               All-in-one AI-powered developer cloud platform to build, deploy, and scale production software from code to global edge.
             </p>
@@ -59,6 +65,7 @@ export default function Footer() {
                         href={link.href}
                         target={link.external ? '_blank' : undefined}
                         rel={link.external ? 'noopener noreferrer' : undefined}
+                        onClick={(e) => handleLink(e, link.href, link.external)}
                         className="text-xs sm:text-[13px] text-[#54577A] hover:text-[#673DE6] transition-colors"
                       >
                         {link.label}
@@ -75,13 +82,25 @@ export default function Footer() {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#54577A]">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 sm:gap-6">
             <span>© 2026 Software Developer Machine. All rights reserved.</span>
-            <a href="#footer" className="hover:text-[#673DE6] transition-colors">
+            <a
+              href="/privacy-policy"
+              onClick={(e) => handleLink(e, '/privacy-policy', false)}
+              className="hover:text-[#673DE6] transition-colors"
+            >
               Privacy Policy
             </a>
-            <a href="#footer" className="hover:text-[#673DE6] transition-colors">
+            <a
+              href="/terms-of-service"
+              onClick={(e) => handleLink(e, '/terms-of-service', false)}
+              className="hover:text-[#673DE6] transition-colors"
+            >
               Terms of Service
             </a>
-            <a href="#footer" className="hover:text-[#673DE6] transition-colors">
+            <a
+              href="/fair-usage-policy"
+              onClick={(e) => handleLink(e, '/fair-usage-policy', false)}
+              className="hover:text-[#673DE6] transition-colors"
+            >
               Fair Usage Policy
             </a>
           </div>

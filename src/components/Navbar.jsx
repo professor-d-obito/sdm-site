@@ -15,9 +15,18 @@ import {
 } from 'lucide-react'
 import { NAV_MENUS, getWhatsAppUrl } from '../data/sdmData'
 
-export function SdmLogo({ dark = false }) {
+export function SdmLogo({ dark = false, onNavigate }) {
   return (
-    <a href="#" className="flex items-center gap-2.5 group focus:outline-none">
+    <a
+      href="/"
+      onClick={(e) => {
+        if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+          e.preventDefault()
+          onNavigate('/')
+        }
+      }}
+      className="flex items-center gap-2.5 group focus:outline-none"
+    >
       <div className="logo-badge relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-[#E2E5F1] shadow-xs transition-transform duration-200 group-hover:scale-105 p-1">
         <svg viewBox="0 0 120 120" className="h-full w-full" fill="none" aria-hidden="true">
           <path d="M60 12L104 37.4L60 62.8L16 37.4L60 12Z" fill="#673DE6" />
@@ -59,7 +68,14 @@ export function SdmLogo({ dark = false }) {
   )
 }
 
-export default function Navbar({ onOpenConsole, theme = 'light', onChangeTheme }) {
+export default function Navbar({ onOpenConsole, theme = 'light', onChangeTheme, onNavigate }) {
+  const handleInternalLink = (e, href, external, afterClick) => {
+    afterClick?.()
+    if (!external && onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault()
+      onNavigate(href)
+    }
+  }
   const [activeMenu, setActiveMenu] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState('Products')
@@ -146,7 +162,7 @@ export default function Navbar({ onOpenConsole, theme = 'light', onChangeTheme }
       <header className="bg-white/95 backdrop-blur-md border-b border-[#E2E5F1] shadow-[0_2px_12px_rgba(29,30,44,0.04)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-4">
           {/* Left: Brand */}
-          <SdmLogo />
+          <SdmLogo onNavigate={onNavigate} />
 
           {/* Center: Mega-menu Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
@@ -198,7 +214,7 @@ export default function Navbar({ onOpenConsole, theme = 'light', onChangeTheme }
                               href={item.href}
                               target={item.external ? '_blank' : undefined}
                               rel={item.external ? 'noopener noreferrer' : undefined}
-                              onClick={() => setActiveMenu(null)}
+                              onClick={(e) => handleInternalLink(e, item.href, item.external, () => setActiveMenu(null))}
                               className="group rounded-xl p-3 border border-transparent hover:border-[#E2E5F1] hover:bg-[#F4F5FF]/70 transition-all"
                             >
                               <div className="flex items-center gap-2">
@@ -373,7 +389,7 @@ export default function Navbar({ onOpenConsole, theme = 'light', onChangeTheme }
                             href={item.href}
                             target={item.external ? '_blank' : undefined}
                             rel={item.external ? 'noopener noreferrer' : undefined}
-                            onClick={() => setMobileOpen(false)}
+                            onClick={(e) => handleInternalLink(e, item.href, item.external, () => setMobileOpen(false))}
                             className="block rounded-lg px-3 py-2 hover:bg-[#F4F5FF]"
                           >
                             <div className="flex items-center justify-between">
@@ -429,8 +445,8 @@ export default function Navbar({ onOpenConsole, theme = 'light', onChangeTheme }
                 My Console
               </button>
               <a
-                href="#pricing"
-                onClick={() => setMobileOpen(false)}
+                href="/#pricing"
+                onClick={(e) => handleInternalLink(e, '/#pricing', false, () => setMobileOpen(false))}
                 className="flex-1 py-2.5 px-4 rounded-lg bg-[#673DE6] text-white font-semibold text-sm text-center"
               >
                 Start Building
@@ -481,7 +497,7 @@ export default function Navbar({ onOpenConsole, theme = 'light', onChangeTheme }
                     href={item.href}
                     target={item.external ? '_blank' : undefined}
                     rel={item.external ? 'noopener noreferrer' : undefined}
-                    onClick={() => setSearchOpen(false)}
+                    onClick={(e) => handleInternalLink(e, item.href, item.external, () => setSearchOpen(false))}
                     className="flex items-center justify-between p-3 rounded-xl hover:bg-[#F4F5FF] transition-colors group"
                   >
                     <div>

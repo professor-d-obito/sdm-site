@@ -26,7 +26,13 @@ const CONSULTING_ITEMS = [
   },
 ]
 
-export default function ConsultingSection() {
+export default function ConsultingSection({ onNavigate }) {
+  const handleDetail = (e) => {
+    if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault()
+      onNavigate('/consulting')
+    }
+  }
   return (
     <section
       id="consulting"
@@ -43,17 +49,27 @@ export default function ConsultingSection() {
             </p>
           </div>
 
-          <a
-            href={getWhatsAppUrl(
-              'Hi Software Developer Machine (SDM), I want to book a consultation.'
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#673DE6] hover:bg-[#5025D1] text-white text-sm font-semibold shadow-[0_10px_25px_rgba(103,61,230,0.24)] hover:-translate-y-0.5 transition-all"
-          >
-            <MessageCircle className="h-4 w-4 text-[#00E0B8]" />
-            <span>Book Consultation</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href="/consulting"
+              onClick={handleDetail}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white border border-[#E2E5F1] hover:border-[#673DE6] text-[#1D1E2C] hover:text-[#673DE6] text-sm font-semibold transition-all"
+            >
+              <span>View Consulting Details</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href={getWhatsAppUrl(
+                'Hi Software Developer Machine (SDM), I want to book a consultation.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#673DE6] hover:bg-[#5025D1] text-white text-sm font-semibold shadow-[0_10px_25px_rgba(103,61,230,0.24)] hover:-translate-y-0.5 transition-all"
+            >
+              <MessageCircle className="h-4 w-4 text-[#00E0B8]" />
+              <span>Book Consultation</span>
+            </a>
+          </div>
         </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

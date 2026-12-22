@@ -8,29 +8,39 @@ const BENTO_CARDS = [
     title: 'Websites & Web Apps',
     desc: 'Custom responsive websites, SaaS portals, and high-converting business sites engineered for speed and SEO.',
     tag: 'Custom Web',
+    href: '/websites',
     icon: Globe,
   },
   {
     title: 'Workflow Automation',
     desc: 'End-to-end process automation connecting APIs, webhooks, lead capture, invoicing, and background bots.',
     tag: '24/7 Workflows',
+    href: '/automation',
     icon: Workflow,
   },
   {
     title: 'CRM & ERP Systems',
     desc: 'Tailored customer pipelines, inventory, billing, HR, and multi-branch operations unified in one platform.',
     tag: 'Business Suites',
+    href: '/crm',
     icon: Building2,
   },
   {
     title: 'AIOS (AI Operating Systems)',
     desc: 'Intelligent AI Operating Systems combining multi-agent orchestration, private knowledge bases, and copilots.',
     tag: 'Multi-Agent AI',
+    href: '/aios',
     icon: BrainCircuit,
   },
 ]
 
-export default function InfrastructureBentoSection() {
+export default function InfrastructureBentoSection({ onNavigate }) {
+  const handleLink = (e, href) => {
+    if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault()
+      onNavigate(href)
+    }
+  }
   return (
     <section id="infrastructure" className="py-16 lg:py-22 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -72,17 +82,26 @@ export default function InfrastructureBentoSection() {
                   </p>
                 </div>
 
-                <a
-                  href={getWhatsAppUrl(
-                    `Hi Software Developer Machine (SDM), I want to book / order "${card.title}" (${card.tag}).`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#673DE6]"
-                >
-                  <span>Book on WhatsApp</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </a>
+                <div className="mt-5 flex items-center justify-between gap-2">
+                  <a
+                    href={card.href}
+                    onClick={(e) => handleLink(e, card.href)}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#673DE6] hover:text-[#5025D1]"
+                  >
+                    <span>Explore</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </a>
+                  <a
+                    href={getWhatsAppUrl(
+                      `Hi Software Developer Machine (SDM), I want to book / order "${card.title}" (${card.tag}).`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-[#008C73] hover:underline"
+                  >
+                    Book →
+                  </a>
+                </div>
               </Reveal>
             )
           })}

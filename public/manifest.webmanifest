@@ -1,0 +1,23 @@
+{
+  "name": "Software Developer Machine (SDM)",
+  "short_name": "SDM",
+  "description": "Custom Websites, CRM, ERP, Workflow Automation, AIOS (AI Operating Systems), and 1-on-1 consulting with 24/7 support.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#673DE6",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
