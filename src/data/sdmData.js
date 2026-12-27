@@ -402,6 +402,10 @@ export const FAQ_ITEMS = [
     a: 'All annual Cloud App Hosting plans include 1 year of free domain registration for `.dev`, `.io`, or `.com` (along with free WHOIS privacy protection and automated DNS setup).',
   },
   {
+    q: 'What IT services and development solutions does Software Developer Machine offer?',
+    a: 'Software Developer Machine provides IT services, 1-on-1 technical consulting, website and software program development, full-stack development, backend/API engineering, cloud hosting, CRM, ERP, workflow automation, and AIOS (AI Operating Systems) with 24/7 support.',
+  },
+  {
     q: 'Can I book custom Websites, Automation, AIOS, CRM, ERP, or IT Consultation?',
     a: 'Yes. Every machine plan and IT solution can be customized to your requirements—simply click any order, booking, or customer care button to connect straight with our team on WhatsApp (+91 8438307347).',
   },

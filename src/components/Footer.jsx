@@ -19,7 +19,7 @@ export default function Footer({ onNavigate }) {
           <div className="lg:col-span-4 space-y-4">
             <SdmLogo onNavigate={onNavigate} />
             <p className="text-xs sm:text-sm text-[#54577A] leading-relaxed max-w-xs">
-              All-in-one AI-powered developer cloud platform to build, deploy, and scale production software from code to global edge.
+              IT services, software consulting, website &amp; program development, full-stack development, cloud hosting, CRM, ERP, automation, and AIOS — built and supported 24/7.
             </p>
             <a
               href={getWhatsAppUrl(

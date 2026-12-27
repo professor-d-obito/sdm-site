@@ -64,7 +64,7 @@ export default function HeroSection() {
               style={{ animationDelay: '200ms' }}
               className="animate-hero-in text-base sm:text-lg text-[#54577A] leading-relaxed max-w-xl"
             >
-              Software Developer Machine builds frontend &amp; backend websites, cloud hosting, CRM, ERP, workflow automation, and AIOS (AI Operating Systems) with 1-on-1 consulting and 24/7 support.
+              End-to-end IT services, 1-on-1 consulting, custom website &amp; program development, and full-stack development — alongside cloud hosting, CRM, ERP, workflow automation, and AIOS with 24/7 support.
             </p>
 
             <div
