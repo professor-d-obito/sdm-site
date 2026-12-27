@@ -13,7 +13,7 @@ export const HOME_SEO = {
   changefreq: 'weekly',
   title: 'Software Developer Machine | AI Cloud & DevOps Hosting',
   description:
-    'Deploy websites, apps, Docker & AI agents fast. Affordable cloud hosting, free 1-yr domain, managed Postgres & 24/7 support. Starts at ₹460/mo.',
+    'Software Developer Machine (SDM) builds custom websites, cloud hosting, CRM, ERP, automation & AIOS with free domain & 24/7 support from ₹460/mo.',
 }
 
 export const SERVICE_PAGES = [
@@ -22,7 +22,7 @@ export const SERVICE_PAGES = [
     navLabel: 'Websites & Hosting',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'Custom Website Development & Cloud App Hosting | SDM',
+    title: 'Custom Website Development | Software Developer Machine',
     description:
       'Launch custom frontend websites from ₹460/mo and full-stack backend cloud websites from ₹840/mo with free 1-year domain, SSL, backups, and 24/7 support.',
     badge: 'Custom Web & Cloud',
@@ -84,7 +84,7 @@ export const SERVICE_PAGES = [
     navLabel: 'Custom CRM',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'Custom CRM Software for Sales & Lead Management | SDM',
+    title: 'Custom CRM Software | Software Developer Machine',
     description:
       'Tailored CRM software starting at ₹1,299/mo with visual lead pipelines, WhatsApp/email/call tracking, automated follow-ups, analytics, and 24/7 support.',
     badge: 'Business Suite',
@@ -146,7 +146,7 @@ export const SERVICE_PAGES = [
     navLabel: 'Custom ERP',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'Custom ERP Software — Inventory, GST Billing & HR | SDM',
+    title: 'Custom ERP Software | Software Developer Machine',
     description:
       'Custom ERP software starting at ₹1,999/mo uniting inventory, procurement, GST invoicing, finance, HR, and multi-branch operations with RBAC and 24/7 support.',
     badge: 'Operations Suite',
@@ -208,7 +208,7 @@ export const SERVICE_PAGES = [
     navLabel: 'Workflow Automation',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'Workflow Automation, API Webhooks & WhatsApp Bots | SDM',
+    title: 'Workflow Automation | Software Developer Machine',
     description:
       'Automate repetitive business tasks 24/7 from ₹899/mo with unlimited workflows, WhatsApp/email bots, API webhooks, scheduled data sync, and live monitoring.',
     badge: '24/7 Workflows',
@@ -270,7 +270,7 @@ export const SERVICE_PAGES = [
     navLabel: 'AIOS (AI Operating System)',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'AIOS (AI Operating System) & Multi-Agent Workspaces | SDM',
+    title: 'AIOS (AI Operating System) | Software Developer Machine',
     description:
       'Deploy a custom AIOS (AI Operating System) from ₹2,499/mo with multi-agent orchestration, private RAG knowledge bases, team copilots, and CRM/ERP integration.',
     badge: 'Intelligent Core',
@@ -332,7 +332,7 @@ export const SERVICE_PAGES = [
     navLabel: '1-on-1 Consulting',
     priority: '0.8',
     changefreq: 'monthly',
-    title: 'Software, Automation, CRM, ERP & AIOS Consulting | SDM',
+    title: 'Software & AI Consulting | Software Developer Machine',
     description:
       'Get direct 1-on-1 consulting from Software Developer Machine engineers for websites, workflow automation, CRM, ERP, AIOS architecture, security, and scaling.',
     badge: '1-on-1 Advisory',
@@ -493,7 +493,7 @@ export const COMPARISON_PAGES = [
     competitor: 'Hostinger',
     priority: '0.8',
     changefreq: 'monthly',
-    title: 'Software Developer Machine vs Hostinger (2026) | SDM',
+    title: 'SDM vs Hostinger (2026) | Software Developer Machine',
     description:
       'Compare Software Developer Machine vs Hostinger for developers, agencies & startups: Docker, Git CI/CD, managed Postgres, AI DevOps Copilot & INR pricing.',
     badge: 'Comparison • 2026',
@@ -631,7 +631,7 @@ export function buildStructuredData(pathname) {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: SITE_NAME,
-    alternateName: 'SDM',
+    alternateName: ['SDM', 'sdmachine'],
     url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
@@ -654,6 +654,7 @@ export function buildStructuredData(pathname) {
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: SITE_NAME,
+    alternateName: ['SDM', 'sdmachine', 'sdmachine.site'],
     publisher: { '@id': ORG_ID },
     inLanguage: 'en-IN',
   }

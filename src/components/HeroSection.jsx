@@ -54,10 +54,10 @@ export default function HeroSection() {
 
             <h1
               style={{ animationDelay: '120ms' }}
-              className="animate-hero-in font-heading text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-[#1D1E2C] leading-[1.08]"
+              className="animate-hero-in font-heading text-4xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight text-[#1D1E2C] leading-[1.08]"
             >
-              Custom Websites, CRM, ERP, Automation &amp; AIOS.{' '}
-              <span className="text-[#673DE6]">Built fast.</span>
+              Software Developer Machine —{' '}
+              <span className="text-[#673DE6]">Websites, CRM, ERP, Automation &amp; AIOS.</span>
             </h1>
 
             <p
