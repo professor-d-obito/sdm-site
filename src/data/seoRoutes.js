@@ -11,9 +11,9 @@ export const HOME_SEO = {
   path: '/',
   priority: '1.0',
   changefreq: 'weekly',
-  title: 'Software Developer Machine (SDM) — Websites, CRM, ERP, Automation & AIOS',
+  title: 'Software Developer Machine | AI Cloud & DevOps Hosting',
   description:
-    'Software Developer Machine (SDM) builds custom frontend & backend websites, CRM, ERP, workflow automation, AIOS (AI Operating Systems), and 1-on-1 consulting with 24/7 support.',
+    'Deploy websites, apps, Docker & AI agents fast. Affordable cloud hosting, free 1-yr domain, managed Postgres & 24/7 support. Starts at ₹460/mo.',
 }
 
 export const SERVICE_PAGES = [
@@ -486,9 +486,117 @@ export const LEGAL_PAGES = [
   },
 ]
 
+export const COMPARISON_PAGES = [
+  {
+    path: '/compare/hostinger',
+    navLabel: 'SDM vs Hostinger',
+    competitor: 'Hostinger',
+    priority: '0.8',
+    changefreq: 'monthly',
+    title: 'Software Developer Machine vs Hostinger (2026) | SDM',
+    description:
+      'Compare Software Developer Machine vs Hostinger for developers, agencies & startups: Docker, Git CI/CD, managed Postgres, AI DevOps Copilot & INR pricing.',
+    badge: 'Comparison • 2026',
+    h1: 'Software Developer Machine vs Hostinger: Best Alternative for Developers',
+    lead: 'Outgrowing shared hPanel hosting? Compare SDM and Hostinger across Git CI/CD, Docker & Kubernetes, managed Postgres/Redis, AI DevOps automation, and transparent INR pricing.',
+    rows: [
+      {
+        feature: 'Target Audience',
+        sdm: 'Developers, agencies, SaaS startups & teams',
+        competitor: 'General blogs, WordPress & basic sites',
+      },
+      {
+        feature: 'Deployment Workflow',
+        sdm: 'Zero-config Git push CI/CD, CLI & PR previews',
+        competitor: 'hPanel / FTP / manual VPS configuration',
+      },
+      {
+        feature: 'Docker & Kubernetes',
+        sdm: 'Auto-detect runtimes + custom Dockerfile / K8s',
+        competitor: 'Manual setup on unmanaged VPS plans',
+      },
+      {
+        feature: 'Managed Databases',
+        sdm: 'Managed PostgreSQL (pgvector) & Redis included*',
+        competitor: 'Primarily MySQL on shared hosting tiers',
+      },
+      {
+        feature: 'AI DevOps Assistant',
+        sdm: 'Built-in Copilot for Docker, DB migrations & SSL',
+        competitor: 'Not built for DevOps pipelines or DB tuning',
+      },
+      {
+        feature: 'Custom Business Suites',
+        sdm: 'Custom CRM, ERP, Automation & AIOS options',
+        competitor: 'Third-party plugins required',
+      },
+      {
+        feature: 'Free Domain & SSL',
+        sdm: 'Free 1-yr domain (.dev/.io/.com) + wildcard SSL',
+        competitor: 'Free 1-yr domain on select annual plans',
+      },
+      {
+        feature: 'Migration Support',
+        sdm: 'Zero-downtime migration via sdm import & support',
+        competitor: 'Focused on WordPress / static site migration',
+      },
+      {
+        feature: 'Starting Price (INR)',
+        sdm: '₹460/mo (or ₹5,000 one-time option)',
+        competitor: 'Low intro rate; higher renewal pricing',
+      },
+      {
+        feature: 'Engineering Support',
+        sdm: 'Direct 24/7 WhatsApp engineering support',
+        competitor: 'Tiered ticket / general chat support',
+      },
+    ],
+    footnote: '*Managed PostgreSQL (pgvector) and Redis included on Developer Pro (₹840/mo) and higher plans.',
+    reasons: [
+      {
+        title: 'Built for Modern Full-Stack Apps',
+        desc: 'Ship Next.js, Node.js, Python (FastAPI/Django), Go, Rust, and custom Docker containers with preview URLs and atomic rollbacks—without wrestling cPanel or hPanel.',
+      },
+      {
+        title: 'AI DevOps Copilot & Agent Workers',
+        desc: 'Speed up slow Docker builds, run zero-downtime Postgres migrations, fix SSL routing conflicts, and host persistent AI agents in one control plane.',
+      },
+      {
+        title: 'Predictable INR Pricing & UPI',
+        desc: 'Straightforward monthly or one-time INR plans starting at ₹460/mo with UPI, RuPay, Visa, Mastercard, and PayPal supported.',
+      },
+      {
+        title: 'Direct WhatsApp Engineering Support',
+        desc: 'Skip generic support queues. Talk directly with engineers on WhatsApp for migrations, custom CRM/ERP builds, and urgent troubleshooting.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How is Software Developer Machine different from Hostinger?',
+        a: 'Software Developer Machine is an AI-assisted developer cloud platform rather than a traditional shared host. While Hostinger focuses on hPanel and WordPress/basic VPS hosting, SDM unifies Git CI/CD, Docker/Kubernetes builds, managed Postgres/Redis, edge SSL, and an AI DevOps Copilot.',
+      },
+      {
+        q: 'Can I migrate my existing website or app from Hostinger to SDM?',
+        a: 'Yes. Use SDM’s Zero-Downtime Migration tool or run sdm import to move Git repositories, environment variables, Docker images, and live databases before switching DNS with zero downtime.',
+      },
+      {
+        q: 'Which SDM plan is best if I am switching from Hostinger?',
+        a: 'Choose Starter Machine (₹460/mo) for frontend websites, Developer Pro (₹840/mo) for full-stack apps with Postgres and Redis, or Scale Machine (₹999/mo) for unlimited apps, staging branches, and AI agents.',
+      },
+    ],
+  },
+]
+
 export const ALL_SEO_ROUTES = [
   HOME_SEO,
   ...SERVICE_PAGES.map((p) => ({
+    path: p.path,
+    priority: p.priority,
+    changefreq: p.changefreq,
+    title: p.title,
+    description: p.description,
+  })),
+  ...COMPARISON_PAGES.map((p) => ({
     path: p.path,
     priority: p.priority,
     changefreq: p.changefreq,
@@ -589,6 +697,25 @@ export function buildStructuredData(pathname) {
         organization,
         website,
         {
+          '@type': 'SoftwareApplication',
+          '@id': `${SITE_URL}/#platform`,
+          name: 'Software Developer Machine (SDM)',
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Web, Linux, Docker, Kubernetes',
+          url: `${SITE_URL}/`,
+          description:
+            'All-in-one developer cloud hosting, domain management, automated Git CI/CD, managed Postgres/Redis, custom business software, and AI-assisted DevOps platform.',
+          publisher: { '@id': ORG_ID },
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'INR',
+            lowPrice: '460',
+            highPrice: '2499',
+            offerCount: String(offers.length),
+            offers,
+          },
+        },
+        {
           '@type': 'Service',
           '@id': `${SITE_URL}/#service`,
           name: 'Software Developer Machine — Websites, CRM, ERP, Automation & AIOS',
@@ -679,6 +806,42 @@ export function buildStructuredData(pathname) {
     }
 
     return { '@context': 'https://schema.org', '@graph': graph }
+  }
+
+  const comparePage = COMPARISON_PAGES.find((p) => p.path === clean)
+  if (comparePage) {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        organization,
+        website,
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: comparePage.navLabel, item: canonical },
+          ],
+        },
+        {
+          '@type': 'WebPage',
+          name: comparePage.title,
+          description: comparePage.description,
+          url: canonical,
+          publisher: { '@id': ORG_ID },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: comparePage.faqs.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a,
+            },
+          })),
+        },
+      ],
+    }
   }
 
   const legalPage = LEGAL_PAGES.find((p) => p.path === clean)

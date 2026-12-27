@@ -382,16 +382,16 @@ export const TESTIMONIALS = [
 
 export const FAQ_ITEMS = [
   {
-    q: 'What makes Software Developer Machine different from traditional hosting?',
-    a: 'Traditional hosts give you an empty virtual server or fragmented add-ons. SDM unifies AI coding agents, instant cloud sandboxes, Git CI/CD, managed Postgres/Redis, edge SSL, and persistent AI agent workers in one cohesive control plane.',
+    q: 'How is Software Developer Machine different from Hostinger?',
+    a: 'Software Developer Machine is an AI-assisted developer cloud platform rather than a traditional shared host. While Hostinger centers on hPanel and basic PHP/VPS setups, SDM unifies zero-config Git CI/CD, Docker/Kubernetes builds, managed Postgres/Redis, edge SSL, and an AI DevOps Copilot in one control plane.',
   },
   {
     q: 'Can I deploy Docker containers and Node.js/Python apps?',
     a: 'Yes. SDM auto-detects Node.js, Next.js, Python (FastAPI/Django), Go, Rust, and static sites out of the box—or builds any custom Dockerfile and multi-container Compose/Kubernetes workload with zero configuration.',
   },
   {
-    q: 'Can I book custom Websites, Automation, AIOS, CRM, ERP, or IT Consultation?',
-    a: 'Yes. Every machine plan and IT solution can be customized to your requirements—simply click any order, booking, or customer care button to connect straight with our team on WhatsApp (+91 8438307347).',
+    q: 'Can I migrate existing apps from Hostinger, Vercel, Render, or AWS?',
+    a: 'Yes. Run `sdm import` or use SDM’s Zero-Downtime Migration tool to transfer Git repositories, environment variables, Docker images, and live PostgreSQL databases with checksum verification before switching DNS with zero downtime.',
   },
   {
     q: 'Does it include managed databases and SSL?',
@@ -402,8 +402,8 @@ export const FAQ_ITEMS = [
     a: 'All annual Cloud App Hosting plans include 1 year of free domain registration for `.dev`, `.io`, or `.com` (along with free WHOIS privacy protection and automated DNS setup).',
   },
   {
-    q: 'Can I migrate existing apps from Vercel, Render, or AWS?',
-    a: 'Yes. Use our Zero-Downtime Migration tool or run `sdm import` to bring over Git repositories, environment variables, Docker images, and live Postgres databases automatically with zero downtime.',
+    q: 'Can I book custom Websites, Automation, AIOS, CRM, ERP, or IT Consultation?',
+    a: 'Yes. Every machine plan and IT solution can be customized to your requirements—simply click any order, booking, or customer care button to connect straight with our team on WhatsApp (+91 8438307347).',
   },
 ]
 
@@ -445,7 +445,7 @@ export const FOOTER_COLUMNS = [
     title: 'Company',
     links: [
       { label: 'About SDM', href: '/#testimonials' },
-      { label: 'Changelog', href: '/#features' },
+      { label: 'SDM vs Hostinger', href: '/compare/hostinger' },
       { label: 'FAQ', href: '/#faq' },
       { label: 'Privacy Policy', href: '/privacy-policy' },
       { label: 'Terms of Service', href: '/terms-of-service' },

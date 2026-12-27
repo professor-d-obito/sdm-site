@@ -10,12 +10,14 @@ import CopilotSpotlightSection from './components/CopilotSpotlightSection'
 import TestimonialsSection from './components/TestimonialsSection'
 import FaqAndCtaSection from './components/FaqAndCtaSection'
 import ServicePage from './components/ServicePage'
+import ComparePage from './components/ComparePage'
 import LegalPage from './components/LegalPage'
 import Footer from './components/Footer'
 import ConsoleModal from './components/ConsoleModal'
 import { WHATSAPP_DISPLAY, getWhatsAppUrl } from './data/sdmData'
 import {
   SERVICE_PAGES,
+  COMPARISON_PAGES,
   LEGAL_PAGES,
   getRouteSeo,
   getCanonicalUrl,
@@ -124,6 +126,7 @@ export default function App({ initialPath = '/' }) {
   }, [currentPath])
 
   const servicePage = SERVICE_PAGES.find((p) => p.path === currentPath)
+  const comparePage = COMPARISON_PAGES.find((p) => p.path === currentPath)
   const legalPage = LEGAL_PAGES.find((p) => p.path === currentPath)
 
   return (
@@ -138,6 +141,8 @@ export default function App({ initialPath = '/' }) {
       <main className="flex-1">
         {servicePage ? (
           <ServicePage page={servicePage} onNavigate={navigate} />
+        ) : comparePage ? (
+          <ComparePage page={comparePage} onNavigate={navigate} />
         ) : legalPage ? (
           <LegalPage page={legalPage} onNavigate={navigate} />
         ) : (
